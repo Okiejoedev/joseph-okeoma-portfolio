@@ -3,11 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Joseph Okeoma | AI Automation Engineer</title>
-<meta name="description" content="Joseph Chima Okeoma builds AI automations, web apps and research prototypes from Lagos, Nigeria. Live demos, n8n workflows, research and publications.">
-<meta property="og:title" content="Joseph Okeoma | AI Automation Engineer">
-<meta property="og:description" content="AI automations, web apps and research prototypes, built in Lagos.">
-<meta property="og:image" content="assets/classroom.webp">
+<title>Joseph Okeoma | AI agents, automations, web apps and websites for businesses</title>
+<meta name="description" content="Joseph Okeoma builds AI agents, automations, web apps and websites for Nigerian businesses, from Lagos. Try working demos: WhatsApp sales assistants, automations you can run, business apps and website concepts.">
+<meta property="og:title" content="Joseph Okeoma | AI for Nigerian businesses">
+<meta property="og:description" content="AI agents, automations, web apps and websites, with working demos you can try.">
+<meta property="og:image" content="https://okiejoedev.github.io/joseph-okeoma-portfolio/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
@@ -97,7 +100,7 @@ ul, ol { margin: 0; padding: 0; }
   :root:not([data-theme="light"]) .theme-btn .sun { display: none; }
   :root:not([data-theme="light"]) .theme-btn .moon { display: block; }
 }
-@media (max-width: 900px) {
+@media (max-width: 1080px) {
   .menu-btn { display: inline-grid; }
   .nav {
     position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; align-items: stretch;
@@ -332,9 +335,69 @@ footer { background: #0D1B4B; color: #F4F7FB; --ground: #F4F7FB; padding: 28px 0
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; opacity: .75; }
 footer a { color: var(--ground); }
 
+/* Hero portrait */
+.hero-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.hero-photo { flex: none; width: clamp(104px, 14vw, 176px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 4px solid var(--surface); box-shadow: var(--shadow); background: var(--chip); }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+.hero-tag { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--ink); background: var(--chip); padding: 6px 12px; border-radius: 999px; margin-bottom: 18px; }
+.hero-tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #1FA66B; }
+@media (max-width: 600px) { .hero-top { flex-direction: column-reverse; align-items: flex-start; } }
+
+/* What I build */
+.offer { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1.5px solid var(--ink); }
+.offer > a { display: grid; align-content: start; gap: 10px; padding: 26px 22px 28px 0; text-decoration: none; color: var(--ink); border-bottom: 1px solid var(--rule); }
+.offer > a + a { padding-left: 22px; border-left: 1px solid var(--rule); }
+.offer .num { font-size: 14px; font-weight: 700; color: var(--muted); }
+.offer h3 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+.offer p { color: var(--muted); font-size: 16px; }
+.offer .eg { font-size: 15px; color: var(--ink); }
+.offer .go { font-weight: 700; color: var(--link); margin-top: 4px; }
+.offer > a:hover h3, .offer > a:hover .go { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 1000px) { .offer { grid-template-columns: repeat(2, minmax(0, 1fr)); } .offer > a:nth-child(3) { padding-left: 0; border-left: 0; } }
+@media (max-width: 560px) { .offer { grid-template-columns: 1fr; } .offer > a + a { padding-left: 0; border-left: 0; } }
+.process { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 48px; counter-reset: step; list-style: none; }
+.process li { background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 22px; counter-increment: step; }
+.process li::before { content: counter(step); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: var(--ground); font-weight: 800; margin-bottom: 12px; }
+.process h3 { font-size: 19px; } .process p { color: var(--muted); font-size: 16px; margin-top: 6px; }
+@media (max-width: 800px) { .process { grid-template-columns: 1fr; } }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; align-items: center; }
+.cta-row .note { color: var(--muted); font-size: 15px; }
+
+/* Galleries of demos */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.filters button { font: inherit; font-size: 15px; font-weight: 600; color: var(--ink); background: var(--surface); border: 1px solid var(--rule); border-radius: 999px; padding: 0 16px; min-height: 40px; cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--ink); color: var(--ground); border-color: var(--ink); }
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+.gallery.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 980px) { .gallery.three { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 680px) { .gallery, .gallery.three { grid-template-columns: 1fr; } }
+.tile { display: grid; gap: 12px; align-content: start; }
+.tile[hidden] { display: none; }
+.tile .shot { display: block; }
+.tile .shot img { transition: transform .35s ease; }
+.tile .shot:hover img { transform: scale(1.02); }
+.tile .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 14px; font-weight: 600; color: var(--muted); }
+.tile .meta .tag { color: var(--ink); background: var(--chip); padding: 3px 10px; border-radius: 999px; }
+.tile h3 { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
+.tile h3 a { color: var(--ink); text-decoration: none; }
+.tile h3 a:hover { color: var(--link); text-decoration: underline; }
+.tile p { color: var(--muted); font-size: 16px; }
+.tile .go { font-weight: 700; font-size: 15px; }
+.label-demo { font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--signal) 16%, transparent); color: var(--ink); }
+.sub-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px 24px; margin: 72px 0 24px; }
+.sub-head h3 { font-size: clamp(24px, 2.8vw, 32px); font-weight: 800; letter-spacing: -0.02em; }
+.sub-head p { color: var(--muted); max-width: 60ch; }
+.honest { margin-top: 28px; font-size: 15px; color: var(--muted); border-left: 3px solid var(--signal); padding: 4px 0 4px 14px; max-width: 80ch; }
+
+/* Phone screenshots inside the 16:10 frame */
+.shot.phone-frame { display: block; position: relative; background: linear-gradient(135deg, var(--chip), var(--surface)); }
+.shot.phone-frame img { position: absolute; top: 5%; left: 50%; transform: translateX(-50%); width: auto; height: 90%; max-width: none; object-fit: contain; border-radius: 18px; box-shadow: var(--shadow); }
+.demo-accounts { font-size: 15px; color: var(--muted); margin-top: 14px; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .chev { transition: none; }
+  .tile .shot img { transition: none; }
 }
 </style>
 </head>
@@ -345,11 +408,11 @@ footer a { color: var(--ground); }
   <div class="wrap">
     <a class="brand" href="#top">Joseph Okeoma</a>
     <nav class="nav" id="nav" aria-label="Main">
-      <a href="#work">Work</a>
+      <a href="#services">What I build</a>
+      <a href="#agents">AI agents</a>
+      <a href="#apps">Web apps</a>
       <a href="#automations">Automations</a>
-      <a href="#more">More projects</a>
-      <a href="#research">Research</a>
-      <a href="#experience">Experience</a>
+      <a href="#websites">Websites</a>
       <a href="#about">About</a>
       <a class="nav-cta" href="#contact">Get in touch</a>
     </nav>
@@ -370,13 +433,17 @@ footer a { color: var(--ground); }
 <!-- Hero -->
 <section class="hero" id="top">
   <div class="wrap">
-    <h1 class="hero-name">Joseph<br>Okeoma</h1>
+    <p class="hero-tag">Taking on new business projects</p>
+    <div class="hero-top">
+      <h1 class="hero-name">Joseph<br>Okeoma</h1>
+      <div class="hero-photo"><picture><source srcset="assets/joseph-square.webp" type="image/webp"><img src="assets/joseph-square.jpg" width="480" height="480" alt="Joseph Okeoma"></picture></div>
+    </div>
     <div class="hero-grid">
       <div>
-        <p class="hero-lede">I build AI automations that take repetitive work off people's desks, and web apps and research prototypes for classrooms and businesses.</p>
+        <p class="hero-lede">I build AI agents, automations, web apps and websites that take repetitive work off Nigerian businesses. You can try every one of them on this page.</p>
         <div class="hero-actions">
-          <a class="btn btn-solid" href="#work">See the work</a>
-          <a class="btn btn-line" href="mailto:josephokeoma07@gmail.com">Email me</a>
+          <a class="btn btn-solid" href="#services">See what I can build</a>
+          <a class="btn btn-line" href="https://wa.me/2348101892632?text=Hi%20Joseph%2C%20I%20saw%20your%20portfolio.">Chat on WhatsApp</a>
         </div>
       </div>
       <div class="hero-side">
@@ -425,15 +492,151 @@ footer a { color: var(--ground); }
   </div>
 </section>
 
-<!-- Featured builds -->
-<section id="work">
+<!-- What I build -->
+<section id="services">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Things you can open and use</h2>
-      <p>Three web apps built in 2026. Two run live in your browser right now with sample data, no sign-in needed. All three are plain HTML and JavaScript, with Supabase for accounts and live features.</p>
+      <h2>What I build for businesses</h2>
+      <p>Four kinds of work, all aimed at the same thing: fewer hours lost to typing, chasing and answering the same questions, and more sales. Every one has working examples further down this page.</p>
+    </div>
+    <div class="offer">
+      <a href="#agents"><span class="num">01</span><h3>AI agents</h3><p>An assistant on your WhatsApp or website that answers customers, takes orders and bookings, and hands over to your staff when needed.</p><p class="eg">For shops, travel agents, clinics, schools, freight and property.</p><span class="go">Try 8 agents →</span></a>
+      <a href="#automations"><span class="num">02</span><h3>Automations</h3><p>Workflows that run on their own: nightly sales summaries, invoice reading, follow-ups, reminders and reports.</p><p class="eg">Built with n8n, Google Sheets, WhatsApp and Paystack.</p><span class="go">Run 6 workflows →</span></a>
+      <a href="#apps"><span class="num">03</span><h3>Web apps</h3><p>Tools your team opens every day: point of sale and inventory, bookings, invoices, lead tracking, dashboards.</p><p class="eg">Work on phones, and offline where it matters.</p><span class="go">Open the apps →</span></a>
+      <a href="#websites"><span class="num">04</span><h3>Websites</h3><p>Fast, mobile-first websites that turn visitors into WhatsApp conversations, with your assistant built in.</p><p class="eg">Live client sites and 6 industry concepts.</p><span class="go">See the websites →</span></a>
+    </div>
+    <ol class="process">
+      <li><h3>Free 15-minute AI audit</h3><p>We look at how your business runs today and find the two or three things worth automating first.</p></li>
+      <li><h3>I build and test it with you</h3><p>Usually in days, not months, set up on your own accounts and tested with your real prices and data.</p></li>
+      <li><h3>You own it</h3><p>A short guide, a handover call, and support while your team gets used to it. Data protection (NDPR) built in.</p></li>
+    </ol>
+    <div class="cta-row">
+      <a class="btn btn-solid" href="https://wa.me/2348101892632?text=Hi%20Joseph%2C%20I%27d%20like%20a%20free%2015-minute%20AI%20audit%20for%20my%20business.">Book a free AI audit</a>
+      <span class="note">On WhatsApp, or email <a href="mailto:josephokeoma07@gmail.com">josephokeoma07@gmail.com</a></span>
+    </div>
+  </div>
+</section>
+
+<!-- AI agents -->
+<section id="agents">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>AI agents you can chat with</h2>
+      <p>Eight working demos, one per industry. Each one shows the customer's chat on the left and, on the right, exactly what the business gets: the order or lead saved, the staff alert, the payment link, the reminder.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter agents by type of business">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="retail" aria-pressed="false">Shops and food</button>
+      <button type="button" data-filter="services" aria-pressed="false">Services</button>
+      <button type="button" data-filter="health" aria-pressed="false">Health</button>
+      <button type="button" data-filter="education" aria-pressed="false">Education</button>
+    </div>
+    <div class="gallery" id="agent-gallery">
+        <article class="tile" data-group="retail">
+          <a class="shot" href="demos/agents/shop/" tabindex="-1" aria-hidden="true"><img src="assets/shots/agent-shop-640.webp" srcset="assets/shots/agent-shop-640.webp 640w, assets/shots/agent-shop.webp 1280w" sizes="(max-width: 680px) 100vw, 560px" width="1280" height="800" alt="WhatsApp chat with Adanna&#x27;s Store: a customer orders Indomie and Peak milk in Pidgin, pays by link, and the order appears on the right with 8 actions logged." loading="lazy"></a>
+          <div class="meta"><span class="tag">Retail</span><span class="label-demo">Try it live</span></div>
+          <h3><a href="demos/agents/shop/">Shop sales assistant</a></h3>
+          <p>Answers price and stock questions in English or Pidgin, takes the order, sends a Paystack link and updates stock.</p>
+        </article>
+        <article class="tile" data-group="services">
+          <a class="shot" href="demos/agents/travel/" tabindex="-1" aria-hidden="true"><img src="assets/shots/agent-travel-640.webp" srcset="assets/shots/agent-travel-640.webp 640w, assets/shots/agent-travel.webp 1280w" sizes="(max-width: 680px) 100vw, 560px" width="1280" height="800" alt="Chat with Skyway Travels: a traveller gets Lagos to Dubai fares, asks for visa help and the lead is saved with dates, passengers and chosen fare." loading="lazy"></a>
+          <div class="meta"><span class="tag">Travel</span><span class="label-demo">Try it live</span></div>
+          <h3><a href="demos/agents/travel/">Travel agency assistant</a></h3>
+          <p>Sends fare options in minutes, answers visa questions and holds the booking for a consultant to close.</p>
+        </article>
+        <article class="tile" data-group="services">
+          <a class="shot" href="demos/agents/logistics/" tabindex="-1" aria-hidden="true"><img src="assets/shots/agent-logistics-640.webp" srcset="assets/shots/agent-logistics-640.webp 640w, assets/shots/agent-logistics.webp 1280w" sizes="(max-width: 680px) 100vw, 560px" width="1280" height="800" alt="Chat with Harbour Freight showing a shipment timeline and an instant air freight estimate for 35 kg from China." loading="lazy"></a>
+          <div class="meta"><span class="tag">Logistics</span><span class="label-demo">Try it live</span></div>
+          <h3><a href="demos/agents/logistics/">Tracking and quote assistant</a></h3>
+          <p>Answers &quot;where is my cargo?&quot; from the tracking sheet and gives instant shipping estimates from the rate card.</p>
+        </article>
+        <article class="tile" data-group="services">
+          <a class="shot" href="demos/agents/real-estate/" tabindex="-1" aria-hidden="true"><img src="assets/shots/agent-real-estate-640.webp" srcset="assets/shots/agent-real-estate-640.webp 640w, assets/shots/agent-real-estate.webp 1280w" sizes="(max-width: 680px) 100vw, 560px" width="1280" height="800" alt="Chat with Greenacre Homes: a renter is qualified, shown three listings and booked for a Saturday inspection." loading="lazy"></a>
+          <div class="meta"><span class="tag">Real estate</span><span class="label-demo">Try it live</span></div>
+          <h3><a href="demos/agents/real-estate/">Property lead qualifier</a></h3>
+          <p>Asks budget, area and timeline, scores the lead, shows matching listings and books the inspection.</p>
+        </article>
+        <article class="tile" data-group="health">
+          <a class="shot" href="demos/agents/clinic/" tabindex="-1" aria-hidden="true"><img src="assets/shots/agent-clinic-640.webp" srcset="assets/shots/agent-clinic-640.webp 640w, assets/shots/agent-clinic.webp 1280w" sizes="(max-width: 680px) 100vw, 560px" width="1280" height="800" alt="Chat with CarePoint Clinic: a patient books a consultation with HMO details and gets a confirmed appointment with reminders." loading="lazy"></a>
+          <div class="meta"><span class="tag">Healthcare</span><span class="label-demo">Try it live</span></div>
+          <h3><a href="demos/agents/clinic/">Clinic booking assistant</a></h3>
+          <p>Books appointments, takes HMO details, sends reminders and sends emergencies to 112. No medical advice.</p>
+        </article>
+        <article class="tile" data-group="retail">
+          <a class="shot" href="demos/agents/restaurant/" tabindex="-1" aria-hidden="true"><img src="assets/shots/agent-restaurant-640.webp" srcset="assets/shots/agent-restaurant-640.webp 640w, assets/shots/agent-restaurant.webp 1280w" sizes="(max-width: 680px) 100vw, 560px" width="1280" height="800" alt="Chat with Buka Express: a customer orders jollof and small chops, pays, and the kitchen ticket is created." loading="lazy"></a>
+          <div class="meta"><span class="tag">Food</span><span class="label-demo">Try it live</span></div>
+          <h3><a href="demos/agents/restaurant/">Restaurant ordering assistant</a></h3>
+          <p>Shares the menu, takes the order, adds delivery by area, sends a payment link and prints the kitchen ticket.</p>
+        </article>
+        <article class="tile" data-group="education">
+          <a class="shot" href="demos/agents/school/" tabindex="-1" aria-hidden="true"><img src="assets/shots/agent-school-640.webp" srcset="assets/shots/agent-school-640.webp 640w, assets/shots/agent-school.webp 1280w" sizes="(max-width: 680px) 100vw, 560px" width="1280" height="800" alt="Chat with Brightfield Academy: a parent gets the JSS1 fee breakdown and books an entrance exam date." loading="lazy"></a>
+          <div class="meta"><span class="tag">Education</span><span class="label-demo">Try it live</span></div>
+          <h3><a href="demos/agents/school/">School admissions assistant</a></h3>
+          <p>Shares fees, books entrance exams and tours, and passes warm leads to the admissions officer.</p>
+        </article>
+        <article class="tile" data-group="services">
+          <a class="shot" href="demos/agents/events/" tabindex="-1" aria-hidden="true"><img src="assets/shots/agent-events-640.webp" srcset="assets/shots/agent-events-640.webp 640w, assets/shots/agent-events.webp 1280w" sizes="(max-width: 680px) 100vw, 560px" width="1280" height="800" alt="Chat with Celebrate Rentals: an itemised quote for chairs, tables and canopies for 200 guests, with the date held for 48 hours." loading="lazy"></a>
+          <div class="meta"><span class="tag">Events</span><span class="label-demo">Try it live</span></div>
+          <h3><a href="demos/agents/events/">Event rentals quote assistant</a></h3>
+          <p>Builds an itemised quote from guest numbers, checks the date and collects a deposit to lock it in.</p>
+        </article>
+    </div>
+    <p class="honest">These demos run in your browser with sample data and made-up businesses, so they are free to try. For a client, the same flows run on the business's own WhatsApp number through the WhatsApp Business API, with n8n, an AI model and their own sheets, calendar and Paystack account.</p>
+  </div>
+</section>
+
+<!-- Web apps -->
+<section id="apps">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Web apps you can open and use</h2>
+      <p>Business apps and research products built in 2026, most of them live right now. They work on phones, several work offline, and they use Supabase for accounts and data.</p>
     </div>
 
     <div class="builds">
+      <article class="build">
+        <a class="shot" href="https://okiejoedev.github.io/shoptrack/" aria-label="Open Anayo 5PS Enterprises, the sales and inventory app">
+          <img src="assets/shots/anayo-dashboard-640.webp" srcset="assets/shots/anayo-dashboard-640.webp 640w, assets/shots/anayo-dashboard.webp 1280w" sizes="(max-width: 860px) 100vw, 640px" width="1280" height="800" alt="Anayo 5PS Enterprises dashboard: today's sales in Naira, transactions, cash, transfers and credit sales, a 7-day sales chart, quick actions and stock alerts." loading="lazy">
+        </a>
+        <div>
+          <div class="kind"><span class="dot" aria-hidden="true"></span>Live app · built for a client</div>
+          <h3>Anayo 5PS Enterprises</h3>
+          <p class="lead">Point of sale, stock, purchasing and debtors for a Nigerian provisions business, on the counter, in the warehouse and on the owner's phone. It keeps selling when the network goes.</p>
+          <ul>
+            <li>Sells by carton or pack, with cash, transfer, POS, credit and part-payment, and receipts on WhatsApp</li>
+            <li>Stock across the store and two warehouses, transfers, stock counts and smart reorder suggestions</li>
+            <li>Owner, manager and cashier roles, debtors with credit limits, expenses, profit and loss, Excel and PDF reports</li>
+            <li>Installable offline app: sales queue on the device and sync on their own when the network is back</li>
+          </ul>
+          <div class="stack"><span>JavaScript</span><span>Vite PWA</span><span>Supabase</span><span>Row-level security</span><span>Offline sync</span></div>
+          <div class="build-links">
+            <a class="btn btn-solid" href="https://okiejoedev.github.io/shoptrack/">Open the app</a>
+            <a class="btn btn-line" href="https://github.com/Okiejoedev/shoptrack">Source code</a>
+          </div>
+          <p class="demo-accounts">Tap a demo account on the sign-in page (owner, manager or cashier) to look around. Screenshots show sample data.</p>
+        </div>
+      </article>
+
+      <article class="build">
+        <a class="shot phone-frame" href="https://github.com/Okiejoedev/voice-budget-app" aria-label="Voice Budget on GitHub">
+          <img src="assets/shots/vb-home-390.webp" srcset="assets/shots/vb-home-390.webp 390w, assets/shots/vb-home.webp 780w" sizes="300px" width="390" height="844" alt="Voice Budget home screen: safe to spend today ₦7,694, savings, income, and budget pots for data, transport, feeding and power, with a Tap and talk button." loading="lazy">
+        </a>
+        <div>
+          <div class="kind"><span class="dot repo" aria-hidden="true"></span>Product · open source</div>
+          <h3>Voice Budget</h3>
+          <p class="lead">A budgeting app you talk to in English or Pidgin. "I chop 1,500 for mama put" goes into the right pot, and it tells you what you can safely spend today.</p>
+          <ul>
+            <li>A Naija money parser that understands "2k", "1.5k", "fifty thousand" and several items in one sentence, tested on 47 real sentences</li>
+            <li>Budget pots, a savings vault, payday-based months and alerts at 50%, 80% and 100%</li>
+            <li>Works offline, syncs with Google sign-in, and the maths is plain code, never the AI</li>
+          </ul>
+          <div class="stack"><span>React</span><span>TypeScript</span><span>Speech recognition</span><span>Supabase</span><span>Claude API (fallback)</span></div>
+          <div class="build-links">
+            <a class="btn btn-solid" href="https://github.com/Okiejoedev/voice-budget-app">View on GitHub</a>
+          </div>
+        </div>
+      </article>
+
       <article class="build">
         <a class="shot" href="https://okiejoedev.github.io/Stemhub/classroom/" aria-label="Open the Interactive 3D Classroom">
           <img src="assets/classroom.webp" srcset="assets/classroom-640.webp 640w, assets/classroom.webp 1280w" sizes="(max-width: 860px) 100vw, 640px" width="1280" height="800" alt="Inside the 3D lecture hall: desks facing a board showing a slide on the water cycle, with room tabs for the lab, library, discussion room and school grounds." loading="lazy">
@@ -497,6 +700,28 @@ footer a { color: var(--ground); }
         </div>
       </article>
     </div>
+
+    <div class="sub-head"><h3>Quick tools for small businesses</h3><p>Small, focused apps a shop or service business can use from day one. They run in your browser with sample data.</p></div>
+    <div class="gallery three">
+        <article class="tile">
+          <a class="shot" href="demos/apps/invoice/" tabindex="-1" aria-hidden="true"><img src="assets/shots/app-invoice-640.webp" srcset="assets/shots/app-invoice-640.webp 640w, assets/shots/app-invoice.webp 1280w" sizes="(max-width: 680px) 100vw, 380px" width="1280" height="800" alt="The invoice maker: a form on the left and a live Naira invoice preview on the right with subtotal, discount and total." loading="lazy"></a>
+          <div class="meta"><span class="label-demo">Open the app</span></div>
+          <h3><a href="demos/apps/invoice/">Invoice and receipt maker</a></h3>
+          <p>Naira invoices with VAT and discounts. Print, save as PDF, send on WhatsApp, or turn into a paid receipt.</p>
+        </article>
+        <article class="tile">
+          <a class="shot" href="demos/apps/bookings/" tabindex="-1" aria-hidden="true"><img src="assets/shots/app-bookings-640.webp" srcset="assets/shots/app-bookings-640.webp 640w, assets/shots/app-bookings.webp 1280w" sizes="(max-width: 680px) 100vw, 380px" width="1280" height="800" alt="The bookings board: a day schedule for three staff, colour-coded by status, with a booking open and its WhatsApp reminder ready to send." loading="lazy"></a>
+          <div class="meta"><span class="label-demo">Open the app</span></div>
+          <h3><a href="demos/apps/bookings/">Bookings and reminders</a></h3>
+          <p>A day view by staff member for salons and clinics, with one-tap WhatsApp reminders and no-show tracking.</p>
+        </article>
+        <article class="tile">
+          <a class="shot" href="demos/apps/leads/" tabindex="-1" aria-hidden="true"><img src="assets/shots/app-leads-640.webp" srcset="assets/shots/app-leads-640.webp 640w, assets/shots/app-leads.webp 1280w" sizes="(max-width: 680px) 100vw, 380px" width="1280" height="800" alt="The lead tracker: pipeline value, follow-ups due today, and a board of leads from New to Won." loading="lazy"></a>
+          <div class="meta"><span class="label-demo">Open the app</span></div>
+          <h3><a href="demos/apps/leads/">Lead tracker</a></h3>
+          <p>Every enquiry from WhatsApp, Instagram and the website on one board, with follow-up dates and pipeline value.</p>
+        </article>
+    </div>
   </div>
 </section>
 
@@ -504,10 +729,51 @@ footer a { color: var(--ground); }
 <section id="automations">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Automation work</h2>
-      <p>n8n workflows built for real business processes in Nigeria: sales, HR, operations, marketing and customer support. I keep them small, usually four or five nodes, so a team can import one and run it without fixing anything. Open any row for the details.</p>
+      <h2>Automations</h2>
+      <p>Workflows that do the repetitive work for you, built with n8n and the tools you already use. Run any of the six below to see each step and the exact message, sheet or report it produces.</p>
     </div>
 
+    <div class="gallery three">
+        <article class="tile">
+          <a class="shot" href="demos/automations/#daily-summary" tabindex="-1" aria-hidden="true"><img src="assets/shots/auto-daily-summary-640.webp" srcset="assets/shots/auto-daily-summary-640.webp 640w, assets/shots/auto-daily-summary.webp 1280w" sizes="(max-width: 680px) 100vw, 380px" width="1280" height="800" alt="Workflow diagram and output for: The 9pm sales summary on WhatsApp" loading="lazy"></a>
+          <div class="meta"><span class="tag">Sales</span><span class="label-demo">Run it</span></div>
+          <h3><a href="demos/automations/#daily-summary">The 9pm sales summary on WhatsApp</a></h3>
+          <p>Sales, payment mix, low stock and who owes, in one message to the owner every night.</p>
+        </article>
+        <article class="tile">
+          <a class="shot" href="demos/automations/#invoice-reader" tabindex="-1" aria-hidden="true"><img src="assets/shots/auto-invoice-reader-640.webp" srcset="assets/shots/auto-invoice-reader-640.webp 640w, assets/shots/auto-invoice-reader.webp 1280w" sizes="(max-width: 680px) 100vw, 380px" width="1280" height="800" alt="Workflow diagram and output for: Invoices and waybills into your sheet" loading="lazy"></a>
+          <div class="meta"><span class="tag">Finance</span><span class="label-demo">Run it</span></div>
+          <h3><a href="demos/automations/#invoice-reader">Invoices and waybills into your sheet</a></h3>
+          <p>Staff send a photo; the AI reads every line, checks the maths and flags mistakes.</p>
+        </article>
+        <article class="tile">
+          <a class="shot" href="demos/automations/#lead-follow-up" tabindex="-1" aria-hidden="true"><img src="assets/shots/auto-lead-follow-up-640.webp" srcset="assets/shots/auto-lead-follow-up-640.webp 640w, assets/shots/auto-lead-follow-up.webp 1280w" sizes="(max-width: 680px) 100vw, 380px" width="1280" height="800" alt="Workflow diagram and output for: Follow up every lead" loading="lazy"></a>
+          <div class="meta"><span class="tag">Sales</span><span class="label-demo">Run it</span></div>
+          <h3><a href="demos/automations/#lead-follow-up">Follow up every lead</a></h3>
+          <p>Personal follow-ups on day 1 and day 4 that stop the moment the customer replies.</p>
+        </article>
+        <article class="tile">
+          <a class="shot" href="demos/automations/#review-replies" tabindex="-1" aria-hidden="true"><img src="assets/shots/auto-review-replies-640.webp" srcset="assets/shots/auto-review-replies-640.webp 640w, assets/shots/auto-review-replies.webp 1280w" sizes="(max-width: 680px) 100vw, 380px" width="1280" height="800" alt="Workflow diagram and output for: Reply to every Google review" loading="lazy"></a>
+          <div class="meta"><span class="tag">Reputation</span><span class="label-demo">Run it</span></div>
+          <h3><a href="demos/automations/#review-replies">Reply to every Google review</a></h3>
+          <p>Drafted in your voice and approved by the owner on WhatsApp with one tap.</p>
+        </article>
+        <article class="tile">
+          <a class="shot" href="demos/automations/#reorder" tabindex="-1" aria-hidden="true"><img src="assets/shots/auto-reorder-640.webp" srcset="assets/shots/auto-reorder-640.webp 640w, assets/shots/auto-reorder.webp 1280w" sizes="(max-width: 680px) 100vw, 380px" width="1280" height="800" alt="Workflow diagram and output for: Reorder before it runs out" loading="lazy"></a>
+          <div class="meta"><span class="tag">Stock</span><span class="label-demo">Run it</span></div>
+          <h3><a href="demos/automations/#reorder">Reorder before it runs out</a></h3>
+          <p>Days of stock left for every product, and a purchase order ready to approve.</p>
+        </article>
+        <article class="tile">
+          <a class="shot" href="demos/automations/#debt-reminders" tabindex="-1" aria-hidden="true"><img src="assets/shots/auto-debt-reminders-640.webp" srcset="assets/shots/auto-debt-reminders-640.webp 640w, assets/shots/auto-debt-reminders.webp 1280w" sizes="(max-width: 680px) 100vw, 380px" width="1280" height="800" alt="Workflow diagram and output for: Polite reminders for customers who owe" loading="lazy"></a>
+          <div class="meta"><span class="tag">Cash flow</span><span class="label-demo">Run it</span></div>
+          <h3><a href="demos/automations/#debt-reminders">Polite reminders for customers who owe</a></h3>
+          <p>Weekly reminders with payment links, firmer only after 30 days.</p>
+        </article>
+    </div>
+    <div class="cta-row"><a class="btn btn-solid" href="demos/automations/">Open the automation lab</a></div>
+
+    <div class="sub-head"><h3>Workflows built for clients and teams</h3><p>n8n workflows built for real processes in Nigeria. I keep them small, usually four or five nodes, so a team can import one and run it without fixing anything. Open any row for the details.</p></div>
     <div class="autos">
       <details class="auto">
         <summary>
@@ -634,32 +900,85 @@ footer a { color: var(--ground); }
   </div>
 </section>
 
+<!-- Websites -->
+<section id="websites">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Websites</h2>
+      <p>Mobile-first sites that load fast on Nigerian networks and turn visitors into WhatsApp conversations. Below: live sites I have built, then six concept sites, each with its AI assistant built in.</p>
+    </div>
+
+    <div class="builds">
+      <article class="build">
+        <a class="shot" href="https://www.chadatech.com/" aria-label="Visit the Chada Tech website">
+          <img src="assets/shots/ct-home-640.webp" srcset="assets/shots/ct-home-640.webp 640w, assets/shots/ct-home.webp 1280w" sizes="(max-width: 860px) 100vw, 640px" width="1280" height="800" alt="Chada Tech home page: 'Use AI on your phone to reply faster, sell more and get paid', with a WhatsApp chat example on a phone." loading="lazy">
+        </a>
+        <div>
+          <div class="kind"><span class="dot" aria-hidden="true"></span>Live site</div>
+          <h3>Chada Tech</h3>
+          <p class="lead">Website for an AI training community: free class sign-ups, paid membership tracks through Paystack, a 30-title ebook store and a free Customer Reply Kit.</p>
+          <ul>
+            <li>Plain HTML, CSS and JavaScript on GitHub Pages, so it is fast on weak data</li>
+            <li>Sign-ups and leads saved to Supabase, with a team admin page and CSV export</li>
+            <li>Privacy and refund policies written for NDPA 2023 and GDPR</li>
+          </ul>
+          <div class="stack"><span>HTML/CSS/JS</span><span>Supabase</span><span>Paystack</span><span>GitHub Pages</span></div>
+          <div class="build-links"><a class="btn btn-solid" href="https://www.chadatech.com/">Visit the site</a><a class="btn btn-line" href="https://www.chadatech.com/reply-kit/">Try the Reply Kit</a></div>
+        </div>
+      </article>
+    </div>
+
+    <ul class="items" style="margin-top:48px">
+      <li><h3>Diamond Giant Consulting</h3><p>Business website for a consulting firm.</p><a class="ext" href="https://diamondgiantconsulting1.com/">Visit the site</a></li>
+      <li><h3>Nigeria Youth Society Development</h3><p>Website for a youth and community development organisation.</p><a class="ext" href="http://nigeriayouthsocietydevelopment.com/">Visit the site</a></li>
+    </ul>
+
+    <div class="sub-head"><h3>Concept sites for six industries</h3><p>Each one is a complete one-page site for a made-up Lagos business, with prices, FAQs, an enquiry form and a chat button that opens its AI assistant demo.</p></div>
+    <div class="gallery three">
+        <article class="tile">
+          <a class="shot" href="demos/sites/travel/" tabindex="-1" aria-hidden="true"><img src="assets/shots/site-travel-640.webp" srcset="assets/shots/site-travel-640.webp 640w, assets/shots/site-travel.webp 1280w" sizes="(max-width: 680px) 100vw, 380px" width="1280" height="800" alt="Home page of the Skyway Travels concept website." loading="lazy"></a>
+          <div class="meta"><span class="tag">Travel agency</span><span class="label-demo">Concept site</span></div>
+          <h3><a href="demos/sites/travel/">Skyway Travels</a></h3>
+        </article>
+        <article class="tile">
+          <a class="shot" href="demos/sites/logistics/" tabindex="-1" aria-hidden="true"><img src="assets/shots/site-logistics-640.webp" srcset="assets/shots/site-logistics-640.webp 640w, assets/shots/site-logistics.webp 1280w" sizes="(max-width: 680px) 100vw, 380px" width="1280" height="800" alt="Home page of the Harbour Freight concept website." loading="lazy"></a>
+          <div class="meta"><span class="tag">Freight and logistics</span><span class="label-demo">Concept site</span></div>
+          <h3><a href="demos/sites/logistics/">Harbour Freight</a></h3>
+        </article>
+        <article class="tile">
+          <a class="shot" href="demos/sites/restaurant/" tabindex="-1" aria-hidden="true"><img src="assets/shots/site-restaurant-640.webp" srcset="assets/shots/site-restaurant-640.webp 640w, assets/shots/site-restaurant.webp 1280w" sizes="(max-width: 680px) 100vw, 380px" width="1280" height="800" alt="Home page of the Buka Express concept website." loading="lazy"></a>
+          <div class="meta"><span class="tag">Restaurant</span><span class="label-demo">Concept site</span></div>
+          <h3><a href="demos/sites/restaurant/">Buka Express</a></h3>
+        </article>
+        <article class="tile">
+          <a class="shot" href="demos/sites/clinic/" tabindex="-1" aria-hidden="true"><img src="assets/shots/site-clinic-640.webp" srcset="assets/shots/site-clinic-640.webp 640w, assets/shots/site-clinic.webp 1280w" sizes="(max-width: 680px) 100vw, 380px" width="1280" height="800" alt="Home page of the CarePoint Clinic concept website." loading="lazy"></a>
+          <div class="meta"><span class="tag">Clinic</span><span class="label-demo">Concept site</span></div>
+          <h3><a href="demos/sites/clinic/">CarePoint Clinic</a></h3>
+        </article>
+        <article class="tile">
+          <a class="shot" href="demos/sites/real-estate/" tabindex="-1" aria-hidden="true"><img src="assets/shots/site-real-estate-640.webp" srcset="assets/shots/site-real-estate-640.webp 640w, assets/shots/site-real-estate.webp 1280w" sizes="(max-width: 680px) 100vw, 380px" width="1280" height="800" alt="Home page of the Greenacre Homes concept website." loading="lazy"></a>
+          <div class="meta"><span class="tag">Real estate</span><span class="label-demo">Concept site</span></div>
+          <h3><a href="demos/sites/real-estate/">Greenacre Homes</a></h3>
+        </article>
+        <article class="tile">
+          <a class="shot" href="demos/sites/school/" tabindex="-1" aria-hidden="true"><img src="assets/shots/site-school-640.webp" srcset="assets/shots/site-school-640.webp 640w, assets/shots/site-school.webp 1280w" sizes="(max-width: 680px) 100vw, 380px" width="1280" height="800" alt="Home page of the Brightfield Academy concept website." loading="lazy"></a>
+          <div class="meta"><span class="tag">School</span><span class="label-demo">Concept site</span></div>
+          <h3><a href="demos/sites/school/">Brightfield Academy</a></h3>
+        </article>
+    </div>
+  </div>
+</section>
+
 <!-- More projects -->
 <section id="more">
   <div class="wrap">
     <div class="sec-head">
       <h2>More projects</h2>
-      <p>Client websites, data and document work, and the products and shows I'm building now.</p>
+      <p>Data and document work, and the products and shows I'm building now.</p>
     </div>
 
     <div class="split">
       <div>
-        <div class="block">
-          <h3 class="group-title">Websites</h3>
-          <ul class="items">
-            <li>
-              <h3>Diamond Giant Consulting</h3>
-              <p>Business website for a consulting firm.</p>
-              <a class="ext" href="https://diamondgiantconsulting1.com/">Visit the site</a>
-            </li>
-            <li>
-              <h3>Nigeria Youth Society Development</h3>
-              <p>Website for a youth and community development organisation.</p>
-              <a class="ext" href="http://nigeriayouthsocietydevelopment.com/">Visit the site</a>
-            </li>
-          </ul>
-        </div>
-
         <div class="block">
           <h3 class="group-title">Data and documents</h3>
           <ul class="items">
@@ -907,7 +1226,7 @@ footer a { color: var(--ground); }
   <div class="wrap">
     <div class="about">
       <div class="portrait">
-        <img src="assets/joseph.jpg" alt="Portrait of Joseph Okeoma" loading="lazy" onerror="this.onerror=null;this.src='https://z-cdn-media.chatglm.cn/files/427bab49-b465-4ff2-a27f-b3ce6e3caaa8.jpeg?auth_key=1889045656-269c35ac8d554ecaa298c87f9d5d118a-0-bdbceb81d038f1c4596f2eba901d9cd1';">
+        <picture><source srcset="assets/joseph.webp" type="image/webp"><img src="assets/joseph.jpg" width="800" height="1000" alt="Portrait of Joseph Okeoma" loading="lazy"></picture>
       </div>
       <div class="about-text">
         <h2 style="font-size: clamp(32px, 4.4vw, 52px); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 24px;">About me</h2>
@@ -965,11 +1284,11 @@ footer a { color: var(--ground); }
 <!-- Contact -->
 <section class="contact" id="contact">
   <div class="wrap">
-    <h2>Got a process worth automating?</h2>
-    <p class="lede">Tell me what eats your team's time, the website you need, or the research idea you want to test. I reply to every message.</p>
+    <h2>Let's find what to automate first.</h2>
+    <p class="lede">Book a free 15-minute AI audit. Tell me what eats your team's time, the app or website you need, or the research idea you want to test. I reply to every message.</p>
     <div class="hero-actions">
-      <a class="btn btn-solid" href="mailto:josephokeoma07@gmail.com">Email me</a>
-      <a class="btn btn-line" href="https://wa.me/2348101892632">Message on WhatsApp</a>
+      <a class="btn btn-solid" href="https://wa.me/2348101892632?text=Hi%20Joseph%2C%20I%27d%20like%20a%20free%2015-minute%20AI%20audit%20for%20my%20business.">Book a free AI audit on WhatsApp</a>
+      <a class="btn btn-line" href="mailto:josephokeoma07@gmail.com">Email me</a>
     </div>
     <div class="contact-rows">
       <a href="mailto:josephokeoma07@gmail.com"><small>Email</small><strong>josephokeoma07@gmail.com</strong></a>
@@ -1016,6 +1335,18 @@ footer a { color: var(--ground); }
   menuBtn.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
   nav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
+
+  // Filter the AI agent demos by type of business
+  var filterBtns = document.querySelectorAll('#agents [data-filter]');
+  filterBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.getAttribute('data-filter');
+      filterBtns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      document.querySelectorAll('#agent-gallery .tile').forEach(function (t) {
+        t.hidden = !(f === 'all' || t.getAttribute('data-group') === f);
+      });
+    });
+  });
 
   // The one motion moment: a pulse runs through the workflow once
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

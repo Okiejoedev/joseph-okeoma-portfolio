@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lead tracker (simple CRM) for small businesses | Joseph Okeoma</title>
+<meta name="description" content="A simple lead tracker for businesses that sell through WhatsApp and Instagram: see every enquiry, who to follow up today and how much is in the pipeline.">
+<meta property="og:title" content="Lead tracker (simple CRM) | Joseph Okeoma">
+<meta property="og:description" content="Every enquiry from WhatsApp, Instagram and your website in one board, with follow-up dates.">
+<meta property="og:image" content="../../../assets/shots/app-leads.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../shared/demo.css">
+<link rel="stylesheet" href="../apps.css">
+<style>
+.filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.filters button { border: 1px solid var(--rule); background: #fff; border-radius: 999px; padding: 6px 12px; font-size: 14px; font-weight: 600; cursor: pointer; min-height: 36px; }
+.filters button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.board { display: grid; grid-template-columns: repeat(5, minmax(200px, 1fr)); gap: 12px; overflow-x: auto; padding-bottom: 8px; align-items: start; }
+.col { background: #E9EEF6; border-radius: 14px; padding: 10px; min-height: 200px; }
+.col h2 { font-size: 14px; display: flex; justify-content: space-between; align-items: center; padding: 4px 4px 10px; }
+.col h2 small { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.lead { background: #fff; border-radius: 12px; padding: 10px 12px; box-shadow: 0 1px 0 rgba(13,27,75,.08); display: grid; gap: 6px; }
+.lead + .lead { margin-top: 8px; }
+.lead .row1 { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.lead b { font-size: 15px; }
+.lead .val { font-weight: 800; font-size: 14px; white-space: nowrap; }
+.lead p { font-size: 13.5px; color: var(--muted); }
+.lead .meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.lead .acts { display: flex; gap: 6px; align-items: center; }
+.lead select { flex: 1; min-width: 0; font-size: 13px; border: 1px solid var(--rule); border-radius: 8px; padding: 6px; min-height: 34px; background: #fff; }
+.lead a.wa { font-size: 13px; font-weight: 700; color: #0F5C4C; text-decoration: none; border: 1px solid #0F5C4C; border-radius: 8px; padding: 6px 9px; white-space: nowrap; }
+details.addbox { margin-bottom: 14px; }
+details.addbox summary { cursor: pointer; font-weight: 700; display: inline-flex; min-height: 44px; align-items: center; padding: 0 16px; border-radius: 999px; background: var(--ink); color: #fff; list-style: none; }
+details.addbox summary::-webkit-details-marker { display: none; }
+details.addbox form { margin-top: 12px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="demo-top"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../">Joseph Okeoma</a><span aria-hidden="true">/</span><a href="../../../#apps">Web apps</a></nav>
+  <span class="badge">Working app · sample data</span>
+</div></header>
+<main id="main"><div class="wrap">
+  <div class="demo-head">
+    <p class="kicker">Web app · for businesses that sell through DMs</p>
+    <h1>Lead tracker</h1>
+    <p class="lede">Every enquiry from WhatsApp, Instagram, your website and referrals on one board. See who to follow up today, how much money is waiting in the pipeline, and which channel actually brings buyers.</p>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="app-bar">
+    <div class="filters" id="filters" role="group" aria-label="Filter by source"></div>
+    <div class="actions"><button class="btn btn-small" type="button" id="csv">Export CSV</button><button class="btn btn-small" type="button" id="reset">Reset sample</button></div>
+  </div>
+  <details class="addbox"><summary>+ Add a lead</summary>
+    <form class="card card-pad stack-gap" id="add">
+      <div class="grid3">
+        <label class="field">Name<input name="name" required></label>
+        <label class="field">WhatsApp number<input name="phone" inputmode="tel" required></label>
+        <label class="field">Source<select name="src"></select></label>
+      </div>
+      <div class="grid3">
+        <label class="field">Interested in<input name="want" required placeholder="e.g. 2 cartons of Indomie"></label>
+        <label class="field">Value (₦)<input name="value" type="number" min="0" step="500" required></label>
+        <label class="field">Follow up on<input name="next" type="date" required></label>
+      </div>
+      <div><button class="btn btn-solid" type="submit">Save lead</button></div>
+    </form>
+  </details>
+  <div class="board" id="board"></div>
+</div>
+<section class="demo-cta"><div class="wrap">
+  <h2>Stop losing customers in your DMs</h2>
+  <p>I can connect this board to your WhatsApp and Instagram so every enquiry lands here by itself, with automatic follow-ups until they buy or say no.</p>
+  <div class="row"><a class="btn btn-solid" href="../../automations/#lead-follow-up">See the follow-up automation</a><a class="btn" href="https://wa.me/2348101892632?text=Hi%20Joseph%2C%20I%20saw%20your%20lead%20tracker%20demo.">Chat with me on WhatsApp</a></div>
+</div></section>
+</main>
+<script>
+(function () {
+  var KEY = 'jo-demo-leads-v1';
+  var STAGES = [['new', 'New'], ['contacted', 'Contacted'], ['interested', 'Interested'], ['won', 'Won'], ['lost', 'Lost']];
+  var SRC = ['WhatsApp', 'Instagram', 'Website', 'Referral'];
+  var N = function (n) { return '₦' + Math.round(n).toLocaleString('en-NG'); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var dk = function (off) { var d = new Date(); d.setDate(d.getDate() + off); return d.toISOString().slice(0, 10); };
+  function sample() {
+    var L = [
+      ['Mrs Bello', 'Instagram', 'Bulk order, 10 cartons of noodles', 146000, 'new', 0], ['Tunde Ade', 'WhatsApp', 'Weekly supply for his mini-mart', 420000, 'contacted', -1],
+      ['Grace O.', 'Website', 'Event package, 150 guests', 380000, 'interested', 1], ['Kelechi U.', 'Referral', 'Office provisions, monthly', 250000, 'interested', 0],
+      ['Aisha M.', 'Instagram', 'Two cartons of Peak Milk', 106000, 'new', 0], ['Pastor James', 'WhatsApp', 'Church harvest supplies', 600000, 'contacted', 2],
+      ['Ngozi E.', 'Website', 'Rice and oil, family pack', 52000, 'won', 0], ['Segun F.', 'Instagram', 'Asked about delivery to Ikorodu', 30000, 'lost', 0],
+      ['Halima S.', 'WhatsApp', 'School canteen supply', 310000, 'won', 0], ['Victor A.', 'Referral', 'Restaurant stock, every 2 weeks', 280000, 'new', 1],
+      ['Funmi D.', 'Instagram', 'Gift hampers for staff, 20 pieces', 400000, 'interested', -2]
+    ];
+    return L.map(function (l, i) { return { id: i + 1, name: l[0], src: l[1], want: l[2], value: l[3], stage: l[4], next: dk(l[5]), phone: '0803 000 ' + (2000 + i * 41) }; });
+  }
+  var D; try { D = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  if (!D) D = sample();
+  var filter = 'All';
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} }
+  var form = document.getElementById('add');
+  form.src.innerHTML = SRC.map(function (s) { return '<option>' + s + '</option>'; }).join('');
+  form.next.value = dk(1);
+
+  function stats() {
+    var open = D.filter(function (l) { return ['new', 'contacted', 'interested'].indexOf(l.stage) > -1; });
+    var due = open.filter(function (l) { return l.next <= dk(0); }).length;
+    var won = D.filter(function (l) { return l.stage === 'won'; }), lost = D.filter(function (l) { return l.stage === 'lost'; });
+    var bySrc = {}; won.forEach(function (l) { bySrc[l.src] = (bySrc[l.src] || 0) + l.value; });
+    var best = Object.keys(bySrc).sort(function (a, b) { return bySrc[b] - bySrc[a]; })[0] || '—';
+    document.getElementById('stats').innerHTML =
+      '<div class="stat"><span>In the pipeline</span><strong>' + N(open.reduce(function (a, l) { return a + l.value; }, 0)) + '</strong><small>' + open.length + ' open leads</small></div>' +
+      '<div class="stat"><span>Follow up today</span><strong>' + due + '</strong><small>due or overdue</small></div>' +
+      '<div class="stat"><span>Won</span><strong>' + N(won.reduce(function (a, l) { return a + l.value; }, 0)) + '</strong><small>win rate ' + (won.length + lost.length ? Math.round(won.length / (won.length + lost.length) * 100) : 0) + '%</small></div>' +
+      '<div class="stat"><span>Best channel</span><strong>' + best + '</strong><small>by money won</small></div>';
+  }
+  function filters() {
+    document.getElementById('filters').innerHTML = ['All'].concat(SRC).map(function (s) { return '<button type="button" data-f="' + s + '" aria-pressed="' + (filter === s) + '">' + s + '</button>'; }).join('');
+  }
+  function board() {
+    var list = D.filter(function (l) { return filter === 'All' || l.src === filter; });
+    document.getElementById('board').innerHTML = STAGES.map(function (st) {
+      var items = list.filter(function (l) { return l.stage === st[0]; });
+      var sum = items.reduce(function (a, l) { return a + l.value; }, 0);
+      return '<section class="col" aria-label="' + st[1] + '"><h2>' + st[1] + ' (' + items.length + ')<small>' + N(sum) + '</small></h2>' +
+        (items.length ? items.map(card).join('') : '<p class="note" style="padding:4px">Nothing here.</p>') + '</section>';
+    }).join('');
+  }
+  function card(l) {
+    var open = ['new', 'contacted', 'interested'].indexOf(l.stage) > -1;
+    var dd = l.next < dk(0) ? '<span class="pill danger">Overdue</span>' : (l.next === dk(0) ? '<span class="pill warn">Today</span>' : '<span class="pill">' + new Date(l.next + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + '</span>');
+    var phone = l.phone.replace(/\D/g, '').replace(/^0/, '234');
+    var msg = 'Hi ' + l.name.split(' ')[0] + ', following up on your enquiry about ' + l.want.toLowerCase() + '. Shall I go ahead and arrange it for you?';
+    return '<article class="lead"><div class="row1"><b>' + esc(l.name) + '</b><span class="val">' + N(l.value) + '</span></div><p>' + esc(l.want) + '</p>' +
+      '<div class="meta"><span class="pill">' + l.src + '</span>' + (open ? dd : '') + '</div>' +
+      '<div class="acts"><label class="sr-only" for="mv' + l.id + '">Move ' + esc(l.name) + ' to</label><select id="mv' + l.id + '" data-mv="' + l.id + '">' +
+      STAGES.map(function (s) { return '<option value="' + s[0] + '"' + (s[0] === l.stage ? ' selected' : '') + '>' + s[1] + '</option>'; }).join('') + '</select>' +
+      (open ? '<a class="wa" target="_blank" rel="noopener" href="https://wa.me/' + phone + '?text=' + encodeURIComponent(msg) + '">Follow up</a>' : '') + '</div></article>';
+  }
+  function all() { stats(); filters(); board(); save(); }
+  document.getElementById('filters').addEventListener('click', function (e) { var b = e.target.closest('[data-f]'); if (b) { filter = b.dataset.f; all(); } });
+  document.getElementById('board').addEventListener('change', function (e) {
+    var s = e.target.closest('[data-mv]'); if (!s) return;
+    var l = D.find(function (x) { return x.id === +s.dataset.mv; }); l.stage = s.value;
+    if (s.value === 'contacted' && l.next <= dk(0)) l.next = dk(2);
+    all(); var again = document.getElementById('mv' + l.id); if (again) again.focus();
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var id = Math.max(0, ...D.map(function (x) { return x.id; })) + 1;
+    D.unshift({ id: id, name: form.name.value.trim(), phone: form.phone.value.trim(), src: form.src.value, want: form.want.value.trim(), value: +form.value.value || 0, next: form.next.value, stage: 'new' });
+    form.reset(); form.next.value = dk(1); all();
+  });
+  document.getElementById('csv').addEventListener('click', function () {
+    var rows = [['Name', 'Phone', 'Source', 'Interested in', 'Value (NGN)', 'Stage', 'Follow up']].concat(D.map(function (l) { return [l.name, l.phone, l.src, l.want, l.value, l.stage, l.next]; }));
+    var csv = rows.map(function (r) { return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(','); }).join('\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'leads.csv'; a.click();
+  });
+  document.getElementById('reset').addEventListener('click', function () { D = sample(); filter = 'All'; all(); });
+  all();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bookings and reminders app for salons and clinics | Joseph Okeoma</title>
+<meta name="description" content="A bookings board for salons, spas and clinics: see the day by staff member, add bookings, track no-shows and send WhatsApp reminders in one tap.">
+<meta property="og:title" content="Bookings and reminders app | Joseph Okeoma">
+<meta property="og:description" content="Bookings board with one-tap WhatsApp reminders for salons, spas and clinics.">
+<meta property="og:image" content="../../../assets/shots/app-bookings.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../shared/demo.css">
+<link rel="stylesheet" href="../apps.css">
+<style>
+.days { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; }
+.days button { flex: none; border: 1px solid var(--rule); background: #fff; border-radius: 12px; padding: 8px 12px; cursor: pointer; text-align: left; min-width: 86px; }
+.days button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.days button small { display: block; font-size: 12px; opacity: .8; }
+.days button b { font-size: 15px; }
+.bk-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
+@media (max-width: 980px) { .bk-grid { grid-template-columns: 1fr; } }
+.sched { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; }
+.sched th { background: #EEF3F9; font-size: 13px; color: var(--muted); text-align: left; padding: 10px 12px; }
+.sched td { border-top: 1px solid var(--rule); padding: 6px; vertical-align: top; height: 64px; }
+.sched td.time { width: 76px; font-size: 13px; color: var(--muted); font-weight: 600; padding: 10px 12px; }
+.slot-free { width: 100%; height: 100%; min-height: 52px; border: 1px dashed #C7D0E0; background: transparent; border-radius: 10px; color: #98A2B3; font-size: 13px; cursor: pointer; }
+.slot-free:hover { border-color: var(--signal); color: var(--link); background: #F2FAFE; }
+.bk { width: 100%; text-align: left; border: 0; border-radius: 10px; padding: 8px 10px; cursor: pointer; display: grid; gap: 2px; background: #E7EEF8; border-left: 4px solid var(--ink); }
+.bk b { font-size: 14px; }
+.bk span { font-size: 12.5px; color: var(--muted); }
+.bk.confirmed { background: var(--ok-bg); border-left-color: var(--ok); }
+.bk.noshow { background: var(--danger-bg); border-left-color: var(--danger); }
+.bk.arrived { background: #EDE9FE; border-left-color: #6D28D9; }
+.bk[aria-pressed="true"] { outline: 3px solid var(--signal); }
+.detail h3 { font-size: 18px; }
+.detail dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 12px 0; font-size: 14.5px; }
+.detail dt { color: var(--muted); }
+.detail dd { margin: 0; font-weight: 600; }
+.st-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.reminder { background: #F7F9FC; border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; font-size: 14px; white-space: pre-line; margin: 8px 0 10px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="demo-top"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../">Joseph Okeoma</a><span aria-hidden="true">/</span><a href="../../../#apps">Web apps</a></nav>
+  <span class="badge">Working app · sample data</span>
+</div></header>
+<main id="main"><div class="wrap">
+  <div class="demo-head">
+    <p class="kicker">Web app · for salons, spas, barbers and clinics</p>
+    <h1>Bookings and reminders</h1>
+    <p class="lede">See the whole day by staff member, add a booking in seconds, and send a WhatsApp reminder with one tap. Mark who arrived and who didn't, so you can see no-shows and expected takings at a glance.</p>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="days" id="days" role="group" aria-label="Choose a day"></div>
+  <div class="bk-grid">
+    <div class="scroll-x" style="overflow-x:auto"><table class="sched" id="sched" aria-label="Schedule for the selected day"></table></div>
+    <div class="stack-gap">
+      <section class="card card-pad detail" id="detail" aria-live="polite"><h2>Booking details</h2><p class="note" style="margin-top:6px">Tap a booking to see it here, or tap a free slot to add one.</p></section>
+      <form class="card card-pad stack-gap" id="add" aria-labelledby="add-h">
+        <h2 id="add-h">New booking</h2>
+        <label class="field">Client name<input name="name" required></label>
+        <label class="field">WhatsApp number<input name="phone" inputmode="tel" placeholder="0803 123 4567" required></label>
+        <label class="field">Service<select name="svc"></select></label>
+        <div class="grid2">
+          <label class="field">Staff<select name="staff"></select></label>
+          <label class="field">Time<select name="time"></select></label>
+        </div>
+        <button class="btn btn-solid" type="submit">Add booking</button>
+      </form>
+      <button class="btn btn-small" type="button" id="reset">Reset sample data</button>
+    </div>
+  </div>
+</div>
+<section class="demo-cta"><div class="wrap">
+  <h2>Let clients book themselves, any time</h2>
+  <p>Connect this board to a WhatsApp booking assistant and clients pick their own slot, get reminders automatically, and you just turn up and work.</p>
+  <div class="row"><a class="btn btn-solid" href="../../agents/clinic/">See the booking assistant</a><a class="btn" href="https://wa.me/2348101892632?text=Hi%20Joseph%2C%20I%20saw%20your%20bookings%20app%20demo.">Chat with me on WhatsApp</a></div>
+</div></section>
+</main>
+<script>
+(function () {
+  var KEY = 'jo-demo-bookings-v1';
+  var BIZ = 'Glow Studio, Lekki';
+  var STAFF = ['Amara', 'Tola', 'Kene'];
+  var SVC = [['Braids (knotless, mid-length)', 25000, 3], ['Wash and set', 8000, 1], ['Manicure + pedicure', 12000, 1], ['Facial', 15000, 1], ['Barbing + beard', 5000, 1], ['Lash extension', 18000, 2]];
+  var TIMES = ['9:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00'];
+  var N = function (n) { return '₦' + n.toLocaleString('en-NG'); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var dayKey = function (off) { var d = new Date(); d.setDate(d.getDate() + off); return d.toISOString().slice(0, 10); };
+  function sample() {
+    var b = [], id = 1;
+    function add(off, staff, time, name, svc, status) { b.push({ id: id++, day: dayKey(off), staff: staff, time: time, name: name, phone: '0803 000 ' + (1000 + id * 37), svc: svc, status: status }); }
+    add(0, 'Amara', '9:00', 'Chiamaka O.', 0, 'arrived'); add(0, 'Tola', '10:00', 'Bisola A.', 1, 'arrived'); add(0, 'Kene', '11:00', 'Uche N.', 4, 'confirmed');
+    add(0, 'Tola', '12:00', 'Funke D.', 2, 'confirmed'); add(0, 'Amara', '13:00', 'Halima S.', 5, 'booked'); add(0, 'Tola', '14:00', 'Ifeoma K.', 3, 'booked');
+    add(0, 'Kene', '15:00', 'David E.', 4, 'noshow'); add(0, 'Amara', '16:00', 'Grace B.', 1, 'booked');
+    add(1, 'Amara', '10:00', 'Ruth M.', 0, 'confirmed'); add(1, 'Tola', '11:00', 'Zainab Y.', 2, 'booked'); add(1, 'Kene', '14:00', 'Femi A.', 4, 'booked');
+    add(2, 'Tola', '9:00', 'Nkechi U.', 3, 'booked'); add(3, 'Amara', '12:00', 'Tobi S.', 5, 'booked'); add(-2, 'Kene', '10:00', 'Sam O.', 4, 'noshow');
+    return b;
+  }
+  var B; try { B = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  if (!B) B = sample();
+  var day = dayKey(0), sel = null;
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(B)); } catch (e) {} }
+  var form = document.getElementById('add');
+  form.svc.innerHTML = SVC.map(function (s, i) { return '<option value="' + i + '">' + esc(s[0]) + ' · ' + N(s[1]) + '</option>'; }).join('');
+  form.staff.innerHTML = STAFF.map(function (s) { return '<option>' + s + '</option>'; }).join('');
+  form.time.innerHTML = TIMES.map(function (t) { return '<option>' + t + '</option>'; }).join('');
+  var LABEL = { booked: ['Booked', ''], confirmed: ['Confirmed', 'ok'], arrived: ['Arrived', 'ok'], noshow: ['No-show', 'danger'] };
+
+  function stats() {
+    var today = B.filter(function (b) { return b.day === day; });
+    var exp = today.filter(function (b) { return b.status !== 'noshow'; }).reduce(function (a, b) { return a + SVC[b.svc][1]; }, 0);
+    var conf = today.filter(function (b) { return b.status === 'confirmed' || b.status === 'arrived'; }).length;
+    var wk = B.filter(function (b) { return b.status === 'noshow' && b.day >= dayKey(-6) && b.day <= dayKey(0); }).length;
+    document.getElementById('stats').innerHTML =
+      '<div class="stat"><span>Bookings this day</span><strong>' + today.length + '</strong><small>across ' + STAFF.length + ' staff</small></div>' +
+      '<div class="stat"><span>Expected takings</span><strong>' + N(exp) + '</strong><small>excluding no-shows</small></div>' +
+      '<div class="stat"><span>Confirmed or arrived</span><strong>' + conf + ' of ' + today.length + '</strong><small>reminders get this up</small></div>' +
+      '<div class="stat"><span>No-shows, last 7 days</span><strong>' + wk + '</strong><small>tracked automatically</small></div>';
+  }
+  function days() {
+    var h = '';
+    for (var o = 0; o < 7; o++) {
+      var k = dayKey(o), d = new Date(k + 'T12:00:00'), n = B.filter(function (b) { return b.day === k; }).length;
+      h += '<button type="button" data-day="' + k + '" aria-pressed="' + (k === day) + '"><small>' + (o === 0 ? 'Today' : d.toLocaleDateString('en-GB', { weekday: 'short' })) + '</small><b>' + d.getDate() + ' ' + d.toLocaleDateString('en-GB', { month: 'short' }) + '</b><small>' + n + ' booked</small></button>';
+    }
+    document.getElementById('days').innerHTML = h;
+  }
+  function sched() {
+    var h = '<thead><tr><th scope="col">Time</th>' + STAFF.map(function (s) { return '<th scope="col">' + s + '</th>'; }).join('') + '</tr></thead><tbody>';
+    TIMES.forEach(function (t) {
+      h += '<tr><td class="time">' + t + '</td>';
+      STAFF.forEach(function (s) {
+        var b = B.find(function (x) { return x.day === day && x.time === t && x.staff === s; });
+        h += '<td>' + (b ? '<button type="button" class="bk ' + b.status + '" data-id="' + b.id + '" aria-pressed="' + (sel === b.id) + '"><b>' + esc(b.name) + '</b><span>' + esc(SVC[b.svc][0]) + '</span><span>' + LABEL[b.status][0] + '</span></button>'
+          : '<button type="button" class="slot-free" data-free="' + s + '|' + t + '" aria-label="Book ' + s + ' at ' + t + '">+ Free</button>') + '</td>';
+      });
+      h += '</tr>';
+    });
+    document.getElementById('sched').innerHTML = h + '</tbody>';
+  }
+  function detail() {
+    var el = document.getElementById('detail');
+    var b = B.find(function (x) { return x.id === sel; });
+    if (!b) { el.innerHTML = '<h2>Booking details</h2><p class="note" style="margin-top:6px">Tap a booking to see it here, or tap a free slot to add one.</p>'; return; }
+    var d = new Date(b.day + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+    var msg = 'Hello ' + b.name.split(' ')[0] + ', this is ' + BIZ + '. A reminder of your ' + SVC[b.svc][0].toLowerCase() + ' with ' + b.staff + ' on ' + d + ' at ' + b.time + '.\nReply YES to confirm or RESCHEDULE to pick another time. See you soon!';
+    var phone = b.phone.replace(/\D/g, '').replace(/^0/, '234');
+    el.innerHTML = '<h3>' + esc(b.name) + ' <span class="pill ' + LABEL[b.status][1] + '">' + LABEL[b.status][0] + '</span></h3>' +
+      '<dl><dt>Service</dt><dd>' + esc(SVC[b.svc][0]) + '</dd><dt>Price</dt><dd>' + N(SVC[b.svc][1]) + '</dd><dt>When</dt><dd>' + d + ', ' + b.time + '</dd><dt>With</dt><dd>' + b.staff + '</dd><dt>Phone</dt><dd>' + esc(b.phone) + '</dd></dl>' +
+      '<div class="st-btns" role="group" aria-label="Set status">' + Object.keys(LABEL).map(function (k) { return '<button type="button" class="btn btn-small" data-st="' + k + '" aria-pressed="' + (b.status === k) + '">' + LABEL[k][0] + '</button>'; }).join('') + '</div>' +
+      '<strong style="font-size:14px">Reminder message</strong><div class="reminder">' + esc(msg) + '</div>' +
+      '<div class="st-btns"><a class="btn btn-solid btn-small" target="_blank" rel="noopener" href="https://wa.me/' + phone + '?text=' + encodeURIComponent(msg) + '">Send on WhatsApp</a>' +
+      '<button type="button" class="btn btn-small" data-cancel="1">Cancel booking</button></div>';
+  }
+  function all() { stats(); days(); sched(); detail(); save(); }
+  document.getElementById('days').addEventListener('click', function (e) { var b = e.target.closest('[data-day]'); if (b) { day = b.dataset.day; sel = null; all(); } });
+  document.getElementById('sched').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-id]');
+    if (b) { sel = +b.dataset.id; sched(); detail(); return; }
+    var f = e.target.closest('[data-free]');
+    if (f) { var p = f.dataset.free.split('|'); form.staff.value = p[0]; form.time.value = p[1]; form.name.focus(); }
+  });
+  document.getElementById('detail').addEventListener('click', function (e) {
+    var b = B.find(function (x) { return x.id === sel; }); if (!b) return;
+    var s = e.target.closest('[data-st]'); if (s) { b.status = s.dataset.st; all(); return; }
+    if (e.target.closest('[data-cancel]')) { B = B.filter(function (x) { return x.id !== sel; }); sel = null; all(); }
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (B.find(function (x) { return x.day === day && x.time === form.time.value && x.staff === form.staff.value; })) { toast(form.staff.value + ' is already booked at ' + form.time.value + '.'); return; }
+    var id = Math.max(0, ...B.map(function (x) { return x.id; })) + 1;
+    B.push({ id: id, day: day, staff: form.staff.value, time: form.time.value, name: form.name.value.trim(), phone: form.phone.value.trim(), svc: +form.svc.value, status: 'booked' });
+    sel = id; form.reset(); all(); toast('Booking added');
+  });
+  document.getElementById('reset').addEventListener('click', function () { B = sample(); sel = null; day = dayKey(0); all(); });
+  function toast(t) { var d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = t; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2200); }
+  all();
+})();
+</script>
+</body>
+</html>
