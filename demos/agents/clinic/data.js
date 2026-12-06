@@ -1,0 +1,41 @@
+window.AGENT = {
+  industry: 'Healthcare',
+  title: 'Clinic booking assistant',
+  lede: 'Books appointments around the clock, takes HMO details, sends reminders that cut no-shows and sends emergencies straight to the right place. It never gives medical advice.',
+  business: { name: 'CarePoint Clinic', place: 'Surulere, Lagos', initials: 'CP', color: '#BE123C', staff: 'the front desk' },
+  record: {
+    title: 'Appointment', where: 'Added to the clinic\'s appointment calendar; the front desk sees it in their daily list.',
+    fields: [{ key: 'name', label: 'Patient' }, { key: 'service', label: 'Service' }, { key: 'slot', label: 'Date and time' }, { key: 'pay', label: 'Payment' },
+      { key: 'hmo', label: 'HMO' }, { key: 'ref', label: 'Booking ref.' }, { key: 'reminders', label: 'Reminders' }, { key: 'flag', label: 'Safety check' }]
+  },
+  how: 'The assistant checks free slots in the clinic\'s calendar and books them. Safety rules sit outside the AI: if a message mentions emergency signs, it always gives the emergency number and alerts staff. Patient data stays in the clinic\'s own accounts (NDPR).',
+  stack: ['WhatsApp Business API', 'n8n', 'AI model + safety rules', 'Clinic calendar', 'Reminder schedule'],
+  tips: ['Choose <code>Yes, it\'s urgent</code> to see the safety rule', 'Type <code>agent</code> to reach the front desk', 'No real patient data is used'],
+  opening: 'Good morning, I want to book to see a doctor',
+  start: 'hi',
+  intents: [{ match: 'chest pain|bleeding|unconscious|can.?t breathe|emergency|urgent', next: 'urgent' }],
+  steps: {
+    hi: { bot: ['Good morning, and welcome to CarePoint Clinic. I can book your appointment. 🩺', 'First, is this urgent? For example chest pain, heavy bleeding, trouble breathing or fainting.'],
+      status: ['New request'],
+      replies: [{ label: 'No, not urgent', set: { flag: 'Not urgent ✓' }, next: 'svc' }, { label: 'Yes, it\'s urgent', next: 'urgent' }] },
+    urgent: { set: { flag: 'URGENT · staff alerted' },
+      bot: ['Please don\'t wait for an appointment. Call **112** now or go to the nearest emergency unit.', 'Our emergency line is **0700 000 0000** and a nurse has been alerted to call you straight away.'],
+      log: [['Emergency rule triggered', 'Booking stopped; emergency number sent', true], ['Nurse on duty alerted', 'Call-back requested immediately', true]], status: ['Urgent · staff alerted', 'warn'],
+      replies: [{ label: 'It\'s not urgent, just book', set: { flag: 'Not urgent ✓' }, next: 'svc' }] },
+    svc: { bot: ['Thank you. Which service do you need?'],
+      replies: [{ label: 'General consultation', set: { service: 'General consultation' }, next: 'slot' }, { label: 'Antenatal visit', set: { service: 'Antenatal' }, next: 'slot' }, { label: 'Lab test', set: { service: 'Lab test' }, next: 'slot' }, { label: 'Dental check', set: { service: 'Dental' }, next: 'slot' }] },
+    slot: { bot: function (r) { return ['Here are the next free times for ' + r.service.toLowerCase() + ':']; },
+      log: [['Checked free slots', 'From the clinic calendar']],
+      replies: [{ label: 'Today 4:30pm', set: { slot: 'Today, 4:30pm' }, next: 'pay' }, { label: 'Tomorrow 9:00am', set: { slot: 'Tomorrow, 9:00am' }, next: 'pay' }, { label: 'Tomorrow 11:30am', set: { slot: 'Tomorrow, 11:30am' }, next: 'pay' }] },
+    pay: { bot: ['Will you be using an HMO or paying yourself?'],
+      replies: [{ label: 'HMO', set: { pay: 'HMO' }, next: 'hmo' }, { label: 'I will pay myself', set: { pay: 'Self-pay', hmo: 'None' }, next: 'name' }] },
+    hmo: { bot: ['Which HMO, and your enrollee ID if you have it?'], input: { key: 'hmo', placeholder: 'e.g. Reliance, ID 1234567', next: 'name' } },
+    name: { bot: ['And the patient\'s full name?'], input: { key: 'name', placeholder: 'Patient\'s full name', next: 'done' } },
+    done: { set: { ref: 'CP-' + (2200 + Math.floor(Math.random() * 90)), reminders: 'Day before + 2 hrs before' },
+      bot: function (r) { return [{ title: 'Appointment confirmed ✓', items: [['Patient', r.name], ['Service', r.service], ['When', r.slot], ['Payment', r.pay + (r.pay === 'HMO' ? ' (' + r.hmo + ')' : '')], ['Ref.', r.ref]] },
+        'Please arrive 15 minutes early' + (r.pay === 'HMO' ? ' with your HMO card' : '') + '. I\'ll remind you the day before and 2 hours before.', 'Reply **C** any time to cancel or **R** to reschedule.']; },
+      log: [['Booked in the clinic calendar', '{service} · {slot}'], ['Reminders scheduled', 'Day before + 2 hours before'], ['Front desk list updated', 'HMO check queued for the front desk']], status: ['Booked', 'ok'],
+      replies: [{ label: 'Thank you', next: 'bye' }, { label: 'R', say: 'R', next: 'slot' }] },
+    bye: { bot: ['You\'re welcome. Get well soon. 💙'], replies: [{ label: 'Start again', next: 'hi' }] }
+  }
+};

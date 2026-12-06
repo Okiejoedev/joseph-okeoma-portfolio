@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice and receipt maker for Nigerian businesses | Joseph Okeoma</title>
+<meta name="description" content="Make a clean invoice or receipt in Naira, with VAT, discounts and bank details. Print it, save it as PDF or send a summary on WhatsApp.">
+<meta property="og:title" content="Invoice and receipt maker | Joseph Okeoma">
+<meta property="og:description" content="Make a Naira invoice or receipt in a minute. Print, PDF or WhatsApp.">
+<meta property="og:image" content="../../../assets/shots/app-invoice.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../shared/demo.css">
+<link rel="stylesheet" href="../apps.css">
+<style>
+.inv-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px; align-items: start; }
+@media (max-width: 980px) { .inv-grid { grid-template-columns: 1fr; } }
+.lines { display: grid; gap: 8px; }
+.line { display: grid; grid-template-columns: minmax(0, 1fr) 72px 120px 36px; gap: 8px; align-items: end; }
+.line .field span { font-size: 12px; color: var(--muted); }
+@media (max-width: 520px) { .line { grid-template-columns: minmax(0, 1fr) 64px; } .line .price { grid-column: 1; } }
+.paper-wrap { position: sticky; top: 16px; }
+@media (max-width: 980px) { .paper-wrap { position: static; } }
+.doc { background: #fff; border: 1px solid var(--rule); border-radius: 8px; box-shadow: var(--shadow); padding: clamp(20px, 4vw, 40px); position: relative; overflow: hidden; color: #101828; }
+.doc .top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: start; }
+@media (max-width: 520px) { .doc .top { grid-template-columns: 1fr; } .doc .top h2.kind, .doc .top .meta { text-align: left; } }
+.doc .logo { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 18px; background: var(--ink); }
+.doc h2.kind { font-size: 30px; font-weight: 800; letter-spacing: .04em; color: var(--ink); text-align: right; }
+.doc .muted { color: #475467; font-size: 13.5px; }
+.doc .meta { text-align: right; font-size: 13.5px; color: #475467; margin-top: 4px; }
+.doc .parties { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 26px 0 18px; font-size: 14px; }
+.doc .parties b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #667085; margin-bottom: 4px; }
+.doc table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.doc th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: #667085; border-bottom: 2px solid var(--ink); padding: 8px 6px; }
+.doc td { padding: 10px 6px; border-bottom: 1px solid #EAECF0; vertical-align: top; }
+.doc .n { text-align: right; white-space: nowrap; }
+.doc .totals { margin-left: auto; width: min(300px, 100%); margin-top: 14px; font-size: 14px; }
+.doc .totals div { display: flex; justify-content: space-between; padding: 6px 6px; }
+.doc .totals .grand { border-top: 2px solid var(--ink); margin-top: 4px; padding-top: 10px; font-size: 18px; font-weight: 800; }
+.doc .foot { margin-top: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; font-size: 13.5px; color: #344054; }
+.doc .foot b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #667085; margin-bottom: 4px; }
+.stamp { position: absolute; top: 120px; right: 34px; transform: rotate(-14deg); border: 4px solid #157F4F; color: #157F4F; font-weight: 800; font-size: 30px; letter-spacing: .12em; padding: 4px 14px; border-radius: 10px; opacity: .85; display: none; }
+.is-receipt .stamp { display: block; }
+@media print {
+  body { background: #fff; }
+  .demo-top, .demo-head, .editor, .app-bar, .demo-cta, .no-print { display: none !important; }
+  .inv-grid { display: block; }
+  .doc { border: 0; box-shadow: none; padding: 0; }
+  .wrap { padding: 0; max-width: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#editor">Skip to the invoice form</a>
+<header class="demo-top"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../">Joseph Okeoma</a><span aria-hidden="true">/</span><a href="../../../#apps">Web apps</a></nav>
+  <span class="badge">Working app · sample data</span>
+</div></header>
+<main id="main"><div class="wrap">
+  <div class="demo-head">
+    <p class="kicker">Web app · for traders, freelancers and service businesses</p>
+    <h1>Invoice and receipt maker</h1>
+    <p class="lede">Fill in the form and the invoice builds itself on the right, in Naira, with VAT and discounts worked out. Print it, save it as a PDF, or send the customer a summary on WhatsApp. Turn it into a paid receipt with one tap.</p>
+  </div>
+
+  <div class="app-bar no-print">
+    <div class="actions">
+      <button class="btn btn-solid" type="button" id="print">Print or save as PDF</button>
+      <button class="btn" type="button" id="wa">Send on WhatsApp</button>
+      <button class="btn" type="button" id="receipt" aria-pressed="false">Mark as paid (receipt)</button>
+    </div>
+    <button class="btn btn-small" type="button" id="reset">Reset sample</button>
+  </div>
+
+  <div class="inv-grid">
+    <form class="editor card card-pad stack-gap" id="editor" aria-label="Invoice details">
+      <fieldset class="stack-gap"><legend>Your business</legend>
+        <div class="grid2">
+          <label class="field">Business name<input name="biz" required></label>
+          <label class="field">Phone<input name="bizPhone" inputmode="tel"></label>
+        </div>
+        <label class="field">Address<input name="bizAddr"></label>
+      </fieldset>
+      <fieldset class="stack-gap"><legend>Customer</legend>
+        <div class="grid2">
+          <label class="field">Name<input name="cust" required></label>
+          <label class="field">WhatsApp number<input name="custPhone" inputmode="tel" placeholder="e.g. 0803 123 4567"></label>
+        </div>
+        <label class="field">Address<input name="custAddr"></label>
+      </fieldset>
+      <fieldset class="stack-gap"><legend>Invoice</legend>
+        <div class="grid3">
+          <label class="field">Number<input name="no"></label>
+          <label class="field">Date<input name="date" type="date"></label>
+          <label class="field">Due<input name="due" type="date"></label>
+        </div>
+      </fieldset>
+      <fieldset class="stack-gap"><legend>Items</legend>
+        <div class="lines" id="lines"></div>
+        <div><button class="btn btn-small" type="button" id="add">+ Add item</button></div>
+      </fieldset>
+      <fieldset class="stack-gap"><legend>Tax and discount</legend>
+        <div class="grid3">
+          <label class="check"><input type="checkbox" name="vatOn"> Add VAT</label>
+          <label class="field">VAT rate (%)<input name="vat" type="number" step="0.1" min="0"></label>
+          <label class="field">Discount (₦)<input name="disc" type="number" min="0" step="100"></label>
+        </div>
+      </fieldset>
+      <fieldset class="stack-gap"><legend>Payment details and note</legend>
+        <div class="grid2">
+          <label class="field">Bank<input name="bank"></label>
+          <label class="field">Account number<input name="acct" inputmode="numeric"></label>
+        </div>
+        <label class="field">Account name<input name="acctName"></label>
+        <label class="field">Note to customer<textarea name="note"></textarea></label>
+      </fieldset>
+    </form>
+
+    <div class="paper-wrap">
+      <article class="doc" id="doc" aria-label="Invoice preview">
+        <div class="stamp" aria-hidden="true">PAID</div>
+        <div class="top">
+          <div style="display:flex;gap:12px;align-items:center"><span class="logo" id="p-logo">A</span>
+            <div><strong id="p-biz" style="font-size:18px"></strong><div class="muted" id="p-bizline"></div></div></div>
+          <div><h2 class="kind" id="p-kind">INVOICE</h2><div class="meta" id="p-meta"></div></div>
+        </div>
+        <div class="parties"><div><b>Bill to</b><span id="p-cust"></span></div><div><b id="p-statusl">Amount due</b><span id="p-due" style="font-size:22px;font-weight:800;color:var(--ink)"></span></div></div>
+        <table><thead><tr><th>Item</th><th class="n">Qty</th><th class="n">Price</th><th class="n">Amount</th></tr></thead><tbody id="p-lines"></tbody></table>
+        <div class="totals" id="p-totals"></div>
+        <div class="foot"><div><b>Pay to</b><span id="p-bank"></span></div><div><b>Note</b><span id="p-note"></span></div></div>
+      </article>
+      <p class="note no-print" style="margin-top:10px">Your details stay in this browser only. Nothing is sent anywhere.</p>
+    </div>
+  </div>
+</div>
+<section class="demo-cta"><div class="wrap">
+  <h2>Want invoices that also chase payment for you?</h2>
+  <p>I can connect a tool like this to your sales sheet and Paystack, so invoices number themselves, payment links are added, and reminders go out until the money comes in.</p>
+  <div class="row"><a class="btn btn-solid" href="https://wa.me/2348101892632?text=Hi%20Joseph%2C%20I%20saw%20your%20invoice%20app%20demo.">Chat with me on WhatsApp</a><a class="btn" href="../../../#apps">See other apps</a></div>
+</div></section>
+</main>
+<script>
+(function () {
+  var KEY = 'jo-demo-invoice-v1';
+  var today = new Date(); var iso = function (d) { return d.toISOString().slice(0, 10); };
+  var SAMPLE = {
+    biz: 'Adanna\'s Store', bizPhone: '0803 000 4417', bizAddr: '24 Herbert Macaulay Way, Yaba, Lagos',
+    cust: 'Blessed Mini Mart', custPhone: '', custAddr: '7 Adeniran Ogunsanya St, Surulere, Lagos',
+    no: 'INV-2026-0142', date: iso(today), due: iso(new Date(today.getTime() + 7 * 864e5)),
+    lines: [['Indomie Chicken 70g (carton of 40)', 5, 14600], ['Peak Milk Tin 160g (carton of 48)', 2, 53000], ['Kings Vegetable Oil 1L (carton of 12)', 1, 39000], ['Delivery to Surulere', 1, 1500]],
+    vatOn: false, vat: 7.5, disc: 2000, bank: 'Your bank', acct: '0000000000', acctName: 'Adanna\'s Store',
+    note: 'Thank you for your business. Goods are delivered after payment is confirmed.'
+  };
+  var S;
+  try { S = JSON.parse(localStorage.getItem(KEY)) || null; } catch (e) { S = null; }
+  if (!S) S = JSON.parse(JSON.stringify(SAMPLE));
+  var receipt = false;
+  var form = document.getElementById('editor');
+  var linesEl = document.getElementById('lines');
+  var N = function (n) { return '₦' + (Math.round(n * 100) / 100).toLocaleString('en-NG', { minimumFractionDigits: 0, maximumFractionDigits: 2 }); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var fd = function (s) { if (!s) return ''; var d = new Date(s + 'T12:00:00'); return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
+
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  function toForm() {
+    ['biz', 'bizPhone', 'bizAddr', 'cust', 'custPhone', 'custAddr', 'no', 'date', 'due', 'vat', 'disc', 'bank', 'acct', 'acctName', 'note'].forEach(function (k) { form.elements[k].value = S[k]; });
+    form.elements.vatOn.checked = !!S.vatOn;
+    drawLines();
+  }
+  function drawLines() {
+    linesEl.innerHTML = S.lines.map(function (l, i) {
+      return '<div class="line" data-i="' + i + '">' +
+        '<label class="field"><span>Item ' + (i + 1) + '</span><input data-k="0" value="' + esc(l[0]) + '" aria-label="Item ' + (i + 1) + ' description"></label>' +
+        '<label class="field"><span>Qty</span><input data-k="1" type="number" min="0" step="1" value="' + l[1] + '" aria-label="Item ' + (i + 1) + ' quantity"></label>' +
+        '<label class="field price"><span>Price (₦)</span><input data-k="2" type="number" min="0" step="50" value="' + l[2] + '" aria-label="Item ' + (i + 1) + ' price in Naira"></label>' +
+        '<button type="button" class="icon-x" data-del="' + i + '" aria-label="Remove item ' + (i + 1) + '">×</button></div>';
+    }).join('');
+  }
+  function totals() {
+    var sub = S.lines.reduce(function (a, l) { return a + (+l[1] || 0) * (+l[2] || 0); }, 0);
+    var disc = Math.min(+S.disc || 0, sub);
+    var vat = S.vatOn ? (sub - disc) * (+S.vat || 0) / 100 : 0;
+    return { sub: sub, disc: disc, vat: vat, total: sub - disc + vat };
+  }
+  function render() {
+    var t = totals();
+    document.getElementById('p-logo').textContent = (S.biz || '?').trim().charAt(0).toUpperCase();
+    document.getElementById('p-biz').textContent = S.biz;
+    document.getElementById('p-bizline').textContent = [S.bizAddr, S.bizPhone].filter(Boolean).join(' · ');
+    document.getElementById('p-kind').textContent = receipt ? 'RECEIPT' : 'INVOICE';
+    document.getElementById('p-meta').innerHTML = esc(S.no) + '<br>Date: ' + fd(S.date) + (receipt ? '<br>Paid: ' + fd(iso(new Date())) : '<br>Due: ' + fd(S.due));
+    document.getElementById('p-cust').innerHTML = '<strong>' + esc(S.cust) + '</strong><br>' + esc(S.custAddr) + (S.custPhone ? '<br>' + esc(S.custPhone) : '');
+    document.getElementById('p-statusl').textContent = receipt ? 'Amount paid' : 'Amount due';
+    document.getElementById('p-due').textContent = N(t.total);
+    document.getElementById('p-lines').innerHTML = S.lines.filter(function (l) { return l[0] || +l[2]; }).map(function (l) {
+      return '<tr><td>' + esc(l[0]) + '</td><td class="n">' + (+l[1] || 0) + '</td><td class="n">' + N(+l[2] || 0) + '</td><td class="n">' + N((+l[1] || 0) * (+l[2] || 0)) + '</td></tr>';
+    }).join('');
+    document.getElementById('p-totals').innerHTML = '<div><span>Subtotal</span><span>' + N(t.sub) + '</span></div>' +
+      (t.disc ? '<div><span>Discount</span><span>−' + N(t.disc) + '</span></div>' : '') +
+      (S.vatOn ? '<div><span>VAT (' + (+S.vat || 0) + '%)</span><span>' + N(t.vat) + '</span></div>' : '') +
+      '<div class="grand"><span>Total</span><span>' + N(t.total) + '</span></div>';
+    document.getElementById('p-bank').innerHTML = esc(S.bank) + '<br>' + esc(S.acct) + '<br>' + esc(S.acctName);
+    document.getElementById('p-note').textContent = S.note;
+    document.getElementById('doc').classList.toggle('is-receipt', receipt);
+    save();
+  }
+  form.addEventListener('input', function (e) {
+    var el = e.target;
+    var line = el.closest('.line');
+    if (line) { var i = +line.dataset.i; var k = +el.dataset.k; S.lines[i][k] = k === 0 ? el.value : (el.value === '' ? 0 : +el.value); }
+    else if (el.name === 'vatOn') S.vatOn = el.checked;
+    else if (el.name) S[el.name] = el.type === 'number' ? (el.value === '' ? 0 : +el.value) : el.value;
+    render();
+  });
+  form.addEventListener('submit', function (e) { e.preventDefault(); });
+  linesEl.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-del]'); if (!b) return;
+    S.lines.splice(+b.dataset.del, 1); if (!S.lines.length) S.lines.push(['', 1, 0]);
+    drawLines(); render();
+  });
+  document.getElementById('add').addEventListener('click', function () {
+    S.lines.push(['', 1, 0]); drawLines(); render();
+    var ins = linesEl.querySelectorAll('.line:last-child input'); if (ins[0]) ins[0].focus();
+  });
+  document.getElementById('print').addEventListener('click', function () { window.print(); });
+  document.getElementById('receipt').addEventListener('click', function () {
+    receipt = !receipt; this.setAttribute('aria-pressed', receipt); this.textContent = receipt ? 'Back to invoice' : 'Mark as paid (receipt)'; render();
+  });
+  document.getElementById('reset').addEventListener('click', function () { S = JSON.parse(JSON.stringify(SAMPLE)); receipt = false; toForm(); render(); });
+  document.getElementById('wa').addEventListener('click', function () {
+    var t = totals();
+    var msg = (receipt ? 'Receipt ' : 'Invoice ') + S.no + ' from ' + S.biz + '\n\n' +
+      S.lines.filter(function (l) { return l[0]; }).map(function (l) { return '• ' + l[0] + ' × ' + l[1] + ' = ' + N(l[1] * l[2]); }).join('\n') +
+      '\n\n' + (receipt ? 'Paid: ' : 'Total due: ') + N(t.total) + (receipt ? '\nThank you!' : '\nDue by ' + fd(S.due) + '\nPay to: ' + S.bank + ' ' + S.acct + ' (' + S.acctName + ')');
+    var phone = (S.custPhone || '').replace(/\D/g, '').replace(/^0/, '234');
+    window.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  });
+  toForm(); render();
+})();
+</script>
+</body>
+</html>
